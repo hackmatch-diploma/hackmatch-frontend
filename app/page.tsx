@@ -1,3 +1,3 @@
-export const page = () => {
-  return <div>page</div>;
-};
+export default function HomePage() {
+  return <div>HomePage</div>;
+}
