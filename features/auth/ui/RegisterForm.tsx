@@ -5,27 +5,36 @@ import { FormNotice } from '@/shared/ui/FormNotice';
 import { PasswordField } from '@/shared/ui/PasswordField';
 import { TextField } from '@/shared/ui/TextField';
 
-import { MIN_PASSWORD_LENGTH, useRegisterForm } from '../model/useRegisterForm';
+import { useRegisterForm } from '../model/useRegisterForm';
+import { MIN_PASSWORD_LENGTH } from '../model/validation';
 
 import { UniversityEmailField } from './UniversityEmailField';
 
 export function RegisterForm() {
-  const { pending, notice, confirmationError, submit, clearFeedback } = useRegisterForm();
+  const { pending, notice, submit, errors, onChange } = useRegisterForm();
 
   return (
-    <form method="post" onSubmit={submit} onChange={clearFeedback} className="mt-5 grid gap-3.5">
+    <form
+      method="post"
+      onSubmit={submit}
+      noValidate
+      onChange={onChange}
+      className="mt-5 grid gap-3.5"
+    >
       <TextField
         label="Full name"
-        name="name"
+        name="fullName"
+        error={errors.fullName}
         autoComplete="name"
         placeholder="John Doe"
         required
         requiredMark
       />
-      <UniversityEmailField requiredMark />
+      <UniversityEmailField error={errors.email} requiredMark />
       <PasswordField
         label="Password"
         name="password"
+        error={errors.password}
         autoComplete="new-password"
         minLength={MIN_PASSWORD_LENGTH}
         hint={`Use at least ${MIN_PASSWORD_LENGTH} characters.`}
@@ -34,9 +43,9 @@ export function RegisterForm() {
       />
       <PasswordField
         label="Confirm password"
-        name="confirm-password"
+        name="confirmPassword"
         autoComplete="new-password"
-        error={confirmationError}
+        error={errors.confirmPassword}
         required
         requiredMark
       />

@@ -1,6 +1,12 @@
 ﻿import { TextField } from '@/shared/ui/TextField';
 
-export function UniversityEmailField({ requiredMark }: { requiredMark?: boolean }) {
+export function UniversityEmailField({
+  requiredMark,
+  error,
+}: {
+  requiredMark?: boolean;
+  error?: string;
+}) {
   return (
     <TextField
       label="University email"
@@ -10,6 +16,7 @@ export function UniversityEmailField({ requiredMark }: { requiredMark?: boolean 
       placeholder="260101@astanait.edu.kz"
       required
       requiredMark={requiredMark}
+      error={error}
     />
   );
 }
