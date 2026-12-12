@@ -10,7 +10,7 @@ import { useLoginForm } from '../model/useLoginForm';
 import { UniversityEmailField } from './UniversityEmailField';
 
 export function LoginForm() {
-  const { notice, submit, clearNotice, requestReset } = useLoginForm();
+  const { pending, notice, submit, clearNotice, requestReset } = useLoginForm();
 
   return (
     <form method="post" onSubmit={submit} onChange={clearNotice} className="mt-5 grid gap-4">
@@ -26,7 +26,9 @@ export function LoginForm() {
           Forgot password?
         </button>
       </div>
-      <Button type="submit">Log In</Button>
+      <Button pending={pending} type="submit">
+        Log In
+      </Button>
       <FormNotice>{notice}</FormNotice>
     </form>
   );

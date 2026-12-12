@@ -3,15 +3,14 @@
 import { Button } from '@/shared/ui/Button';
 import { FormNotice } from '@/shared/ui/FormNotice';
 import { PasswordField } from '@/shared/ui/PasswordField';
-import { RadioChips } from '@/shared/ui/RadioChips';
 import { TextField } from '@/shared/ui/TextField';
 
-import { MIN_PASSWORD_LENGTH, registrationRoles, useRegisterForm } from '../model/useRegisterForm';
+import { MIN_PASSWORD_LENGTH, useRegisterForm } from '../model/useRegisterForm';
 
 import { UniversityEmailField } from './UniversityEmailField';
 
 export function RegisterForm() {
-  const { notice, confirmationError, submit, clearFeedback } = useRegisterForm();
+  const { pending, notice, confirmationError, submit, clearFeedback } = useRegisterForm();
 
   return (
     <form method="post" onSubmit={submit} onChange={clearFeedback} className="mt-5 grid gap-3.5">
@@ -41,13 +40,10 @@ export function RegisterForm() {
         required
         requiredMark
       />
-      <RadioChips
-        label="I'm joining as a"
-        name="role"
-        options={registrationRoles}
-        defaultValue="participant"
-      />
-      <Button type="submit">Create Account</Button>
+      <p className="text-secondary text-sm">New accounts start as participants.</p>
+      <Button pending={pending} type="submit">
+        Create Account
+      </Button>
       <FormNotice>{notice}</FormNotice>
     </form>
   );

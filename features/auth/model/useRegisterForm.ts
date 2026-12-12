@@ -1,15 +1,13 @@
 import { type SubmitEvent, useState } from 'react';
 
+import { register } from '../api';
+
+import { useAuthSubmit } from './useAuthSubmit';
+
 export const MIN_PASSWORD_LENGTH = 12;
 
-export const registrationRoles = [
-  { label: 'Participant', value: 'participant' },
-  { label: 'Organizer', value: 'organizer' },
-  { label: 'Judge', value: 'judge' },
-] as const;
-
 export function useRegisterForm() {
-  const [notice, setNotice] = useState('');
+  const { authenticate, pending, notice, setNotice } = useAuthSubmit();
   const [confirmationError, setConfirmationError] = useState('');
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
@@ -23,7 +21,11 @@ export function useRegisterForm() {
       return;
     }
 
-    setNotice('Account creation is currently unavailable.');
+    const email = String(data.get('email')).trim();
+    const password = String(data.get('password'));
+    return authenticate(() =>
+      register({ email, password, fullName: String(data.get('name')).trim() }),
+    );
   }
 
   function clearFeedback() {
@@ -31,5 +33,5 @@ export function useRegisterForm() {
     setNotice('');
   }
 
-  return { notice, confirmationError, submit, clearFeedback };
+  return { pending, notice, confirmationError, submit, clearFeedback };
 }
