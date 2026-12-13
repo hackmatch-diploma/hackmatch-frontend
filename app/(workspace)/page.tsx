@@ -1,6 +1,6 @@
 ﻿import { Suspense } from 'react';
 
-import { WorkspaceGate, WorkspacePending } from '@/widgets/workspace/WorkspaceGate';
+import { WorkspaceGate, WorkspacePending } from '@/widgets/workspace';
 
 export default function WorkspaceEntry() {
   return (
