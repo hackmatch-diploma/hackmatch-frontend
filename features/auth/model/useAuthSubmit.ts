@@ -5,11 +5,13 @@ import type { z } from 'zod';
 
 import { apiErrorMessage } from '@/shared/api/client';
 
+import { type User, roleHome } from './roles';
+
 type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
 export function useAuthSubmit<T extends object>(
   schema: z.ZodType<T>,
-  request: (values: T) => Promise<unknown>,
+  request: (values: T) => Promise<User>,
 ) {
   const router = useRouter();
   const [notice, setNotice] = useState('');
@@ -46,8 +48,8 @@ export function useAuthSubmit<T extends object>(
     if (!result.success) return;
     setPending(true);
     try {
-      await request(result.data);
-      router.replace('/');
+      const user = await request(result.data);
+      router.replace(roleHome(user.role));
     } catch (error) {
       setNotice(apiErrorMessage(error));
       setPending(false);
