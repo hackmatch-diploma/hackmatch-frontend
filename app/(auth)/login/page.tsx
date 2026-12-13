@@ -1,8 +1,7 @@
 ﻿import type { Metadata } from 'next';
 
-import { AuthCard } from '@/features/auth/ui/AuthCard';
-import { LoginForm } from '@/features/auth/ui/LoginForm';
-import { ButtonLink } from '@/shared/ui/Button';
+import { AuthCard, LoginForm } from '@/features/auth';
+import { ButtonLink } from '@/shared/ui';
 
 export const metadata: Metadata = {
   title: 'Log in | HackMatch',

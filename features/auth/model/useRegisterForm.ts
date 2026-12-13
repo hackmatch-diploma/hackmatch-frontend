@@ -1,3 +1,5 @@
+'use client';
+
 import { register } from '../api';
 
 import { useAuthSubmit } from './useAuthSubmit';

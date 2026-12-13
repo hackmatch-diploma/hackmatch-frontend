@@ -1,11 +1,8 @@
 ﻿'use client';
 
-import { Button } from '@/shared/ui/Button';
-import { Checkbox } from '@/shared/ui/Checkbox';
-import { FormNotice } from '@/shared/ui/FormNotice';
-import { PasswordField } from '@/shared/ui/PasswordField';
+import { Button, Checkbox, FormNotice, PasswordField } from '@/shared/ui';
 
-import { useLoginForm } from '../model/useLoginForm';
+import { useLoginForm } from '../model';
 
 import { UniversityEmailField } from './UniversityEmailField';
 

@@ -1,4 +1,4 @@
-﻿import type { Role } from '@/features/auth/model/roles';
+import type { Role } from '@/features/auth';
 
 export const workspaceNavigation = {
   participant: {
@@ -7,6 +7,7 @@ export const workspaceNavigation = {
       { label: 'Overview', path: '' },
       { label: 'Hackathons', path: '/hackathons' },
       { label: 'My team', path: '/team' },
+      { label: 'My profile', path: '/profile' },
     ],
   },
   organizer: {

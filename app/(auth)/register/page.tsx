@@ -1,8 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { AuthCard } from '@/features/auth/ui/AuthCard';
-import { RegisterForm } from '@/features/auth/ui/RegisterForm';
+import { AuthCard, RegisterForm } from '@/features/auth';
 
 export const metadata: Metadata = {
   title: 'Create an account | HackMatch',

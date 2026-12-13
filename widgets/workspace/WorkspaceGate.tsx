@@ -4,10 +4,8 @@ import { type ReactNode, useEffect } from 'react';
 
 import { usePathname, useRouter } from 'next/navigation';
 
-import { logout } from '@/features/auth/api';
-import { roleHome } from '@/features/auth/model/roles';
-import { useSession } from '@/features/auth/model/useSession';
-import { Button } from '@/shared/ui/Button';
+import { logout, roleHome, useSession } from '@/features/auth';
+import { Button } from '@/shared/ui';
 
 import { WorkspaceShell } from './WorkspaceShell';
 

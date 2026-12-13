@@ -1,9 +1,11 @@
+'use client';
+
 import { type ChangeEvent, type SubmitEvent, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 import type { z } from 'zod';
 
-import { apiErrorMessage } from '@/shared/api/client';
+import { apiErrorMessage } from '@/shared/api';
 
 import { type User, roleHome } from './roles';
 
