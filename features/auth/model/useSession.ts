@@ -1,7 +1,10 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
-import { currentUser } from '@/features/auth/api';
-import { apiErrorMessage, getToken } from '@/shared/api/client';
+import { apiErrorMessage, getToken } from '@/shared/api';
+
+import { currentUser } from '../api';
 
 import { type User, isRole } from './roles';
 

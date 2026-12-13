@@ -1,12 +1,8 @@
 ﻿'use client';
 
-import { Button } from '@/shared/ui/Button';
-import { FormNotice } from '@/shared/ui/FormNotice';
-import { PasswordField } from '@/shared/ui/PasswordField';
-import { TextField } from '@/shared/ui/TextField';
+import { Button, FormNotice, PasswordField, TextField } from '@/shared/ui';
 
-import { useRegisterForm } from '../model/useRegisterForm';
-import { MIN_PASSWORD_LENGTH } from '../model/validation';
+import { MIN_PASSWORD_LENGTH, useRegisterForm } from '../model';
 
 import { UniversityEmailField } from './UniversityEmailField';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { login } from '../api';
 
 import { useAuthSubmit } from './useAuthSubmit';

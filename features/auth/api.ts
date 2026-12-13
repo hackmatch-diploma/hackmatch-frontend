@@ -1,4 +1,4 @@
-import { api, clearToken, saveToken } from '@/shared/api/client';
+import { api, clearToken, saveToken } from '@/shared/api';
 
 import { type User, isRole } from './model/roles';
 
