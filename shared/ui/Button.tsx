@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
 
-import { cn } from '@/shared/lib/cn';
+import { cn } from '@/shared/lib';
 
 const base =
   'inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
