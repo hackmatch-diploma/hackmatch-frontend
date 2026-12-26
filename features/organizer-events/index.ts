@@ -1,1 +1,1 @@
-﻿export { EditOrganizerEvent, EventForm, OrganizerEvents } from './ui';
+﻿export { EditOrganizerEvent, EventDashboard, EventForm, OrganizerEvents } from './ui';
