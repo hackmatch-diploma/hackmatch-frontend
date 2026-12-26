@@ -17,6 +17,19 @@ export function dateInput(value?: string) {
 
 export function readEventForm(form: FormData, existing?: Hackathon): EventInput {
   const read = (field: string) => String(form.get(field) ?? '').trim();
+  function labels(field: 'requiredRoles' | 'requiredSkills') {
+    const value = read(field);
+    if (existing && value === existing[field].join(', ')) return existing[field];
+    return Array.from(
+      new Set(
+        value
+          .split(',')
+          .map(item => item.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    );
+  }
+
   function date(field: DateField) {
     const value = read(field);
     return existing && value === dateInput(existing[field])
@@ -35,9 +48,9 @@ export function readEventForm(form: FormData, existing?: Hackathon): EventInput 
     timezone: existing?.timezone ?? 'UTC',
     minTeamSize: Number(read('minTeamSize')),
     maxTeamSize: Number(read('maxTeamSize')),
-    requiredRoles: existing?.requiredRoles ?? [],
-    requiredSkills: existing?.requiredSkills ?? [],
-    requireAvailability: existing?.requireAvailability ?? true,
+    requiredRoles: labels('requiredRoles'),
+    requiredSkills: labels('requiredSkills'),
+    requireAvailability: form.has('requireAvailability'),
   };
 }
 
@@ -46,7 +59,12 @@ export function validateEvent(event: EventInput) {
   if (event.minTeamSize > event.maxTeamSize)
     return 'Minimum team size must be at most the maximum.';
   if (event.requiredRoles.length > event.maxTeamSize)
-    return 'Maximum team size must cover the existing required roles.';
+    return 'Maximum team size must cover each required role.';
+
+  for (const values of [event.requiredSkills, event.requiredRoles]) {
+    if (values.length > 50 || values.some(value => value.length > 80))
+      return 'Use up to 50 entries per field and 80 characters per entry.';
+  }
 
   const starts = Date.parse(event.startsAt);
   const ends = Date.parse(event.endsAt);

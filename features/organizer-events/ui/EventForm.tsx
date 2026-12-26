@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { type Hackathon, apiErrorMessage, saveEvent } from '@/shared/api';
-import { Button, TextField } from '@/shared/ui';
+import { Button, Checkbox, TextField } from '@/shared/ui';
 
 import { dateFields, dateInput, organizerEventsPath, readEventForm, validateEvent } from '../model';
 
@@ -114,6 +114,21 @@ export function EventForm({ event }: { event?: Hackathon }) {
               required
             />
           </div>
+          <TextField
+            label="Required roles"
+            name="requiredRoles"
+            defaultValue={event?.requiredRoles.join(', ')}
+            hint="One person per role. Separate roles with commas, e.g. frontend, backend, design."
+          />
+          <TextField
+            label="Target skills"
+            name="requiredSkills"
+            defaultValue={event?.requiredSkills.join(', ')}
+            hint="Separate skills with commas, e.g. react, python, node. Missing skills lower the match score."
+          />
+          <Checkbox name="requireAvailability" defaultChecked={event?.requireAvailability ?? true}>
+            Require shared availability
+          </Checkbox>
           <EventTextArea name="rules" label="Rules" value={event?.rules} />
         </section>
       </fieldset>
