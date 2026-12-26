@@ -23,6 +23,10 @@ export function ProfileSummary({ profile }: { profile: ProfilePreferences }) {
           );
         })}
         <div>
+          <dt className="text-secondary">Automatic matching</dt>
+          <dd className="mt-1">{profile.matchingOptIn ? 'Opted in' : 'Opted out'}</dd>
+        </div>
+        <div>
           <dt className="text-secondary">Years of experience</dt>
           <dd className="mt-1">{profile.experience}</dd>
         </div>
