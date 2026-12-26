@@ -1,47 +1,18 @@
 ﻿'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 
 import { currentUser } from '@/features/auth';
-import { type Hackathon, apiErrorMessage, getEvent, listEvents } from '@/shared/api';
-import { Button, ButtonLink } from '@/shared/ui';
+import { type Hackathon, getEvent } from '@/shared/api';
+import { ButtonLink } from '@/shared/ui';
 
-import { organizerEventsPath } from '../model';
+import { loadOrganizerEvents, organizerEventsPath, useOwnedEvents } from '../model';
 
 import { EventForm } from './EventForm';
-
-function useOwnedEvents<T>(load: (signal: AbortSignal) => Promise<T>) {
-  const [state, setState] = useState<{ data: T } | { error: string }>();
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    const controller = new AbortController();
-    load(controller.signal).then(
-      data => {
-        if (!controller.signal.aborted) setState({ data });
-      },
-      error => {
-        if (!controller.signal.aborted) setState({ error: apiErrorMessage(error) });
-      },
-    );
-    return () => controller.abort();
-  }, [load, attempt]);
-
-  return {
-    state,
-    retry() {
-      setState(undefined);
-      setAttempt(current => current + 1);
-    },
-  };
-}
-
-async function loadOrganizerEvents(signal: AbortSignal) {
-  const [user, events] = await Promise.all([currentUser(signal), listEvents(signal)]);
-  return events.filter(event => event.ownerId === user.id);
-}
+import { LoadError } from './LoadError';
 
 export function OrganizerEvents() {
   const savedId = useSearchParams().get('saved');
@@ -110,6 +81,20 @@ function EventSection({
               }).formatRange(new Date(event.startsAt), new Date(event.endsAt))}
             </p>
             {savedId === event.id && <p className="text-primary text-xs">Just saved</p>}
+            <div className="text-primary mt-auto flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
+              <Link
+                className="hover:underline"
+                href={{ pathname: '/organizer/registrations', query: { event: event.id } }}
+              >
+                Registrations
+              </Link>
+              <Link
+                className="hover:underline"
+                href={{ pathname: '/organizer/teams', query: { event: event.id } }}
+              >
+                Teams
+              </Link>
+            </div>
             <ButtonLink href={organizerEventsPath + '/' + encodeURIComponent(event.id)}>
               Edit<span className="sr-only"> {event.title}</span>
             </ButtonLink>
@@ -144,17 +129,4 @@ export function EditOrganizerEvent() {
     );
   }
   return <EventForm event={state.data} />;
-}
-
-function LoadError({ message, retry }: { message: string; retry: () => void }) {
-  return (
-    <div className="space-y-3">
-      <p role="alert" className="text-error text-sm">
-        {message}
-      </p>
-      <Button variant="secondary" onClick={retry}>
-        Try again
-      </Button>
-    </div>
-  );
 }
