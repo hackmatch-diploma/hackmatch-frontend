@@ -15,6 +15,7 @@ export const workspaceNavigation = {
     sections: [
       { label: 'Overview', path: '' },
       { label: 'Manage hackathons', path: '/hackathons' },
+      { label: 'Registrations', path: '/registrations' },
       { label: 'Teams', path: '/teams' },
     ],
   },

@@ -1,6 +1,6 @@
 ﻿import type { SubmitEvent } from 'react';
 
-import { Button, CheckboxChips, TextField } from '@/shared/ui';
+import { Button, Checkbox, CheckboxChips, TextField } from '@/shared/ui';
 
 import {
   type ParticipantProfile,
@@ -13,7 +13,7 @@ import {
 import { ProfileSummary } from './ProfileSummary';
 
 export function ProfileEditor({ initialProfile }: { initialProfile: ParticipantProfile }) {
-  const { draft, saved, saveState, togglePreference, updateExperience, save } =
+  const { draft, saved, saveState, togglePreference, updateExperience, updateOptIn, save } =
     useProfileEditor(initialProfile);
   const pending = saveState.status === 'saving';
 
@@ -69,6 +69,21 @@ export function ProfileEditor({ initialProfile }: { initialProfile: ParticipantP
           onChange={event => updateExperience(event.target.value)}
         />
         {additionalPreferenceGroups.map(renderChips)}
+        <Checkbox
+          checked={draft.matchingOptIn}
+          onChange={event => updateOptIn(event.target.checked)}
+        >
+          Include me in automatic team matching
+        </Checkbox>
+        {draft.matchingOptIn &&
+          (!draft.availability.length ||
+            !draft.skills.length ||
+            !draft.preferredRoles.length ||
+            !draft.interests.length) && (
+            <p role="status" className="text-secondary text-sm">
+              Select a skill, role, interest and available day to be eligible for matching.
+            </p>
+          )}
         {saveState.status === 'error' && (
           <p role="alert" className="text-error text-sm">
             {saveState.message}

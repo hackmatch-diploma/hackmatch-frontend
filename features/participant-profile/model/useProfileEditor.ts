@@ -13,8 +13,15 @@ type ProfileDraft = Omit<ProfilePreferences, 'experience'> & { experience: strin
 type SaveState = { status: 'idle' | 'saving' | 'saved' } | { status: 'error'; message: string };
 
 function createDraft(profile: ParticipantProfile): ProfileDraft {
-  const { skills, experience, preferredRoles, interests } = profile;
-  return { skills, experience: String(experience), preferredRoles, interests };
+  const { skills, experience, preferredRoles, interests, availability, matchingOptIn } = profile;
+  return {
+    skills,
+    experience: String(experience),
+    preferredRoles,
+    interests,
+    availability,
+    matchingOptIn,
+  };
 }
 
 export function useProfileEditor(initialProfile: ParticipantProfile) {
@@ -41,13 +48,18 @@ export function useProfileEditor(initialProfile: ParticipantProfile) {
     setDraft(current => ({ ...current, experience }));
   }
 
+  function updateOptIn(matchingOptIn: boolean) {
+    setSaveState({ status: 'idle' });
+    setDraft(current => ({ ...current, matchingOptIn }));
+  }
+
   async function save() {
     if (saving.current) return;
     saving.current = true;
     setSaveState({ status: 'saving' });
 
     try {
-      const updated = await saveProfile(saved, { ...draft, experience: Number(draft.experience) });
+      const updated = await saveProfile({ ...draft, experience: Number(draft.experience) });
       setSaved(updated);
       setDraft(createDraft(updated));
       setSaveState({ status: 'saved' });
@@ -58,5 +70,5 @@ export function useProfileEditor(initialProfile: ParticipantProfile) {
     }
   }
 
-  return { draft, saved, saveState, togglePreference, updateExperience, save };
+  return { draft, saved, saveState, togglePreference, updateExperience, updateOptIn, save };
 }

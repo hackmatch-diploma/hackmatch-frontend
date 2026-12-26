@@ -19,11 +19,22 @@ export const additionalPreferenceGroups = [
     options: ['Frontend', 'Backend', 'Designer', 'Data', 'PM'],
   },
   { field: 'interests', label: 'Interests', options: ['AI', 'Web', 'Sustainability'] },
+  {
+    field: 'availability',
+    label: 'Availability (event days)',
+    options: ['Day 1', 'Day 2', 'Day 3'],
+  },
 ] satisfies PreferenceGroup[];
 
 export const preferenceGroups = [skillsGroup, ...additionalPreferenceGroups];
 
-const matchingValues: Partial<Record<string, string>> = { 'Node.js': 'node', Designer: 'design' };
+const matchingValues: Partial<Record<string, string>> = {
+  'Node.js': 'node',
+  Designer: 'design',
+  'Day 1': 'day-1',
+  'Day 2': 'day-2',
+  'Day 3': 'day-3',
+};
 
 export function preferenceOptions(labels: readonly string[], saved: readonly string[]) {
   const options = new Map(
